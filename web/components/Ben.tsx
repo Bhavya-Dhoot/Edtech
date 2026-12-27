@@ -80,7 +80,7 @@ function Face({ pose, side }: { pose: Pose; side: boolean }) {
         : <g fill={INK} stroke="none">{!side && <circle cx={x - 5} cy="-71" r="1.9" />}<circle cx={x + (side ? 2 : 5)} cy="-71" r="1.9" /></g>}
       <path d={side ? "M12-69q5 1 2 4" : "M-1-69q3 2 0 3"} fill={SKIN} strokeWidth="1.6" />
       {mouth}
-      <circle cx={x - 8} cy="-66" r="2.4" fill="#E98B6D" opacity=".55" stroke="none" /><circle cx={x + 8} cy="-66" r="2.4" fill="#E98B6D" opacity=".55" stroke="none" />
+      <circle cx={x - 8} cy="-66" r="2.4" fill="#E98B6D" opacity=".55" stroke="none" />{!side && <circle cx={x + 8} cy="-66" r="2.4" fill="#E98B6D" opacity=".55" stroke="none" />}
     </>
   );
 }
