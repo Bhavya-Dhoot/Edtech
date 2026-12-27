@@ -410,7 +410,7 @@ async def not_found(request: Request, exc):
     return JSONResponse({"detail": getattr(exc, "detail", "Not found")}, 404)
 
 
-@app.get("/{page}/{code}")
+@app.api_route("/{page}/{code}", methods=["GET", "HEAD"])
 async def room_page(page: str, code: str):
     """/projector/ABCD and friends all use one exported page. The page reads the code from its address."""
     if page in ("projector", "mic", "teacher", "debug") and (SITE / f"{page}.html").exists():
@@ -421,7 +421,7 @@ async def room_page(page: str, code: str):
     raise HTTPException(404, "Not found")
 
 
-@app.get("/{page}")
+@app.api_route("/{page}", methods=["GET", "HEAD"])
 async def page(page: str):
     for name in (f"{page}.html", page):
         target = (SITE / name).resolve()
