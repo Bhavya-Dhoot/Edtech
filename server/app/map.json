@@ -1,0 +1,219 @@
+{
+ "id": "saigon-centre-v1",
+ "note": "Stylised, not to scale. 'North' means up on the game map, not true north.",
+ "nodes": {
+  "NK0": {"x": 1, "y": 0, "landmark": "Independence Palace"},
+  "PA0": {"x": 2, "y": 0},
+  "DK0": {"x": 4, "y": 0, "landmark": "Notre-Dame Cathedral"},
+  "NK1": {"x": 1, "y": 1},
+  "PA1": {"x": 2, "y": 1},
+  "DK1": {"x": 4, "y": 1, "landmark": "Central Post Office"},
+  "NK2": {"x": 1, "y": 2, "landmark": "City Museum"},
+  "PA2": {"x": 2, "y": 2},
+  "DK2": {"x": 4, "y": 2},
+  "BT3": {"x": 0, "y": 3},
+  "NK3": {"x": 1, "y": 3},
+  "PA3": {"x": 2, "y": 3},
+  "NH3": {"x": 3, "y": 3, "landmark": "City Hall"},
+  "DK3": {"x": 4, "y": 3},
+  "BT4": {"x": 0, "y": 4, "landmark": "Ben Thanh Market"},
+  "NK4": {"x": 1, "y": 4},
+  "PA4": {"x": 2, "y": 4},
+  "NH4": {"x": 3, "y": 4},
+  "DK4": {"x": 4, "y": 4, "landmark": "Opera House"},
+  "NH5": {"x": 3, "y": 5, "landmark": "Walking Street"},
+  "DK5": {"x": 4, "y": 5},
+  "NK6": {"x": 1, "y": 6},
+  "PA6": {"x": 2, "y": 6},
+  "NH6": {"x": 3, "y": 6, "landmark": "Bach Dang Pier"},
+  "DK6": {"x": 4, "y": 6}
+ },
+ "streets": {
+  "Le Duan": ["NK0", "PA0", "DK0"],
+  "Nguyen Du": ["NK1", "PA1", "DK1"],
+  "Ly Tu Trong": ["NK2", "PA2", "DK2"],
+  "Le Thanh Ton": ["BT3", "NK3", "PA3", "NH3", "DK3"],
+  "Le Loi": ["BT4", "NK4", "PA4", "NH4", "DK4"],
+  "Ngo Duc Ke": ["NH5", "DK5"],
+  "Ton Duc Thang": ["NK6", "PA6", "NH6", "DK6"],
+  "Market Lane": ["BT3", "BT4"],
+  "Nam Ky Khoi Nghia": ["NK0", "NK1", "NK2", "NK3", "NK4", "NK6"],
+  "Pasteur": ["PA0", "PA1", "PA2", "PA3", "PA4", "PA6"],
+  "Nguyen Hue": ["NH3", "NH4", "NH5", "NH6"],
+  "Dong Khoi": ["DK0", "DK1", "DK2", "DK3", "DK4", "DK5", "DK6"]
+ },
+ "missions": [
+  {
+   "id": "m0",
+   "title": "Solo: quick trip to the market",
+   "level": "solo",
+   "start": "DK4",
+   "heading": "N",
+   "stops": ["BT4"],
+   "blocked": []
+  },
+  {
+   "id": "m1",
+   "title": "Market before closing",
+   "level": "easy",
+   "start": "DK4",
+   "heading": "N",
+   "stops": ["DK1", "NH3", "BT4"],
+   "blocked": []
+  },
+  {
+   "id": "m2",
+   "title": "The lost backpack",
+   "level": "medium",
+   "start": "BT4",
+   "heading": "W",
+   "stops": ["NK2", "DK0", "DK4", "NH5"],
+   "blocked": [
+    ["PA2", "DK2"]
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Last boat",
+   "level": "hard",
+   "start": "NK0",
+   "heading": "N",
+   "stops": ["DK1", "BT4", "NH3", "NH6"],
+   "blocked": [
+    ["NH3", "NH4"],
+    ["PA4", "NH4"]
+   ]
+  }
+ ],
+ "aliases": {
+  "Independence Palace": ["independence palace", "reunification palace", "the palace", "palace"],
+  "Notre-Dame Cathedral": ["notre dame cathedral", "notre dame", "cathedral", "church"],
+  "Central Post Office": ["central post office", "post office", "postoffice"],
+  "City Museum": ["city museum", "museum"],
+  "City Hall": ["city hall", "cityhall", "town hall"],
+  "Ben Thanh Market": ["ben thanh market", "ben than market", "ben tan market", "ben thanh", "market"],
+  "Opera House": ["opera house", "opera"],
+  "Walking Street": ["walking street", "nguyen hue"],
+  "Bach Dang Pier": ["bach dang pier", "bach dang", "pier", "harbour", "harbor", "boat station"]
+ },
+ "briefs": {
+  "m0": "Ben wants a hat from the market. He is, of course, facing the wrong way.",
+  "m1": "The market closes soon. Ben has three stops to make and no idea where he is.",
+  "m2": "Ben left his backpack somewhere yesterday. Help him walk back through his day.",
+  "m3": "The last boat leaves tonight. Two roads are closed. Ben is not worried. He should be."
+ },
+ "challenges": {
+  "Ben Thanh Market": [
+   {
+    "id": "bt1",
+    "ask": "This hat is 500,000 dong! That's a lot. What do I say?",
+    "starter": "That's too expensive. Can you ___?",
+    "keywords": ["expensive", "cheap", "cheaper", "discount", "lower", "price", "much", "less", "thousand", "dong", "pay", "money", "buy"]
+   },
+   {
+    "id": "bt2",
+    "ask": "I'm so hungry! What food should I try here?",
+    "starter": "You should try ___ because ___.",
+    "keywords": ["try", "eat", "food", "pho", "banh", "mi", "noodle", "noodles", "rice", "soup", "coffee", "drink", "delicious", "spring", "rolls", "fruit"]
+   }
+  ],
+  "Central Post Office": [
+   {
+    "id": "po1",
+    "ask": "I want to send my mum a postcard. What should I write?",
+    "starter": "Dear Mum, Saigon is ___.",
+    "keywords": ["dear", "mum", "mom", "love", "miss", "saigon", "vietnam", "beautiful", "happy", "write", "city", "food", "fun", "hot"]
+   },
+   {
+    "id": "po2",
+    "ask": "I need a stamp. How do I ask for one politely?",
+    "starter": "Excuse me, could I have ___, please?",
+    "keywords": ["excuse", "please", "could", "can", "may", "stamp", "stamps", "have", "buy", "like"]
+   }
+  ],
+  "City Hall": [
+   {
+    "id": "ch1",
+    "ask": "Is it okay to take a photo here? How do I ask someone politely?",
+    "starter": "Excuse me, can I ___ here?",
+    "keywords": ["excuse", "please", "can", "could", "may", "photo", "picture", "take", "okay", "ok"]
+   },
+   {
+    "id": "ch2",
+    "ask": "I want a photo with this building behind me. How do I ask for help?",
+    "starter": "Could you ___ for me, please?",
+    "keywords": ["could", "can", "please", "photo", "picture", "take", "help", "excuse"]
+   }
+  ],
+  "City Museum": [
+   {
+    "id": "cm1",
+    "ask": "I left my backpack here yesterday! What do I tell the guard?",
+    "starter": "I lost my ___. It is ___.",
+    "keywords": ["lost", "left", "backpack", "bag", "yesterday", "find", "seen", "forgot", "help", "big", "blue", "green", "red", "black"]
+   },
+   {
+    "id": "cm2",
+    "ask": "The guard asks what my bag looks like. How do I describe it?",
+    "starter": "It is big and ___, with ___.",
+    "keywords": ["big", "small", "blue", "green", "red", "black", "brown", "orange", "old", "new", "heavy", "pocket", "has", "with", "bag", "backpack"]
+   }
+  ],
+  "Notre-Dame Cathedral": [
+   {
+    "id": "nd1",
+    "ask": "People are taking wedding photos. What nice thing can I say to them?",
+    "starter": "Congratulations! You look ___.",
+    "keywords": ["congratulations", "congrats", "beautiful", "happy", "look", "lovely", "wedding", "wish", "nice", "great", "love"]
+   },
+   {
+    "id": "nd2",
+    "ask": "It's so hot today! What should I do to stay cool?",
+    "starter": "You should ___.",
+    "keywords": ["should", "drink", "water", "hat", "shade", "sit", "ice", "rest", "wear", "cold", "coffee", "inside", "umbrella"]
+   }
+  ],
+  "Opera House": [
+   {
+    "id": "oh1",
+    "ask": "I want to see a show tonight. What should I ask at the ticket desk?",
+    "starter": "How much is ___? What time ___?",
+    "keywords": ["how", "much", "time", "ticket", "tickets", "show", "start", "starts", "buy", "tonight", "seat", "price", "when"]
+   },
+   {
+    "id": "oh2",
+    "ask": "I only have shorts and flip-flops. What should I wear to a show?",
+    "starter": "You should wear ___.",
+    "keywords": ["wear", "shirt", "trousers", "pants", "shoes", "dress", "clothes", "jeans", "buy", "nice", "change", "should"]
+   }
+  ],
+  "Walking Street": [
+   {
+    "id": "ws1",
+    "ask": "A new friend says hello! What can I ask them?",
+    "starter": "Hi! What's your ___? Do you like ___?",
+    "keywords": ["name", "where", "from", "like", "hello", "hi", "how", "you", "do", "what", "nice", "meet"]
+   },
+   {
+    "id": "ws2",
+    "ask": "I want an iced coffee with milk. How do I order it?",
+    "starter": "Can I have ___, please?",
+    "keywords": ["can", "could", "have", "like", "coffee", "please", "milk", "ice", "iced", "one", "want"]
+   }
+  ],
+  "Bach Dang Pier": [
+   {
+    "id": "bp1",
+    "ask": "I need one ticket for the last boat. What do I say?",
+    "starter": "One ticket to ___, please.",
+    "keywords": ["ticket", "please", "one", "boat", "much", "could", "can", "have", "like", "last", "buy", "time"]
+   },
+   {
+    "id": "bp2",
+    "ask": "I have to say goodbye to Saigon! What should I say?",
+    "starter": "Goodbye, Saigon! Thank you for ___.",
+    "keywords": ["goodbye", "bye", "thank", "thanks", "love", "miss", "see", "again", "back", "food", "people", "saigon", "soon", "beautiful"]
+   }
+  ]
+ }
+}

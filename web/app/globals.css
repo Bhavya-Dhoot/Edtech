@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  :focus-visible { outline: 3px solid #1F5FA8; outline-offset: 2px; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border-2 border-ink bg-card px-4 py-2 font-semibold shadow-printsm transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none; }
+  .btn-main { @apply btn bg-tamarind text-white; background-color: #B4531F; }
+  .btn-go { @apply btn bg-tile text-white; background-color: #26695C; }
+  .panel { @apply rounded-xl border-2 border-ink bg-card; }
+  .field { @apply w-full rounded-lg border-2 border-ink bg-white px-3 py-2 text-base; }
+  .street-sign { @apply inline-block rounded border-2 border-ink bg-sign px-3 py-1 font-bold text-white; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Ben and the map */
+@keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+@keyframes breathe { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-1.5px) } }
+@keyframes jump { 0%, 100% { transform: translateY(0) } 45% { transform: translateY(-13px) } }
+@keyframes leg-a { 0%, 100% { transform: rotate(24deg) } 50% { transform: rotate(-24deg) } }
+@keyframes leg-b { 0%, 100% { transform: rotate(-24deg) } 50% { transform: rotate(24deg) } }
+@keyframes ping { from { transform: scale(1); opacity: .9 } to { transform: scale(2.4); opacity: 0 } }
+@keyframes marching { 50% { transform: translateY(-3px) } }
+.ben-bob { animation: bob .225s ease-in-out infinite }
+.ben-breathe { animation: breathe 2.4s ease-in-out infinite }
+.ben-jump { animation: jump .5s ease-out infinite }
+.ben-leg-a { animation: leg-a .45s ease-in-out infinite }
+.ben-leg-b { animation: leg-b .45s ease-in-out infinite }
+.ping { animation: ping 1.5s ease-out infinite }
+.arrow { animation: marching 1s ease-in-out infinite }
