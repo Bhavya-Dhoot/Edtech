@@ -1,0 +1,26 @@
+# One always-on instance: rooms live in memory, and a sleeping server would drop them.
+services:
+  - type: web
+    name: lost-in-saigon
+    runtime: docker
+    plan: 0.5c-512mb
+    region: singapore
+    numInstances: 1
+    healthCheckPath: /health
+    # A deploy restarts the server and ends live games, so deploy by hand.
+    autoDeployTrigger: "off"
+    envVars:
+      - key: AGORA_APP_ID
+        sync: false
+      - key: AGORA_APP_CERTIFICATE
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CUSTOM_LLM_API_KEY
+        generateValue: true
+      - key: VOICE_ENABLED
+        value: "true"
+      - key: DAILY_AGENT_MINUTES
+        value: "60"
+      - key: MAX_LIVE_AGENTS
+        value: "3"
